@@ -53,7 +53,7 @@ export function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full items-center overflow-hidden pt-20 pb-16"
+      className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-24 pb-16 sm:pt-20"
     >
       {/* Parallax Hidden Leaf Twilight Backdrop */}
       <motion.div
@@ -111,14 +111,14 @@ export function HeroSection() {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-20 mx-auto w-full max-w-[1200px] px-6 md:px-10">
+      <div className="relative z-20 mx-auto w-full max-w-[1200px] px-5 sm:px-6 md:px-10">
         <div className="max-w-3xl">
           {/* Clean unboxed availability status kicker — no pulsing dot or pill box */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-3 text-sm font-medium text-[#E86A28]"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#E86A28] sm:text-sm"
           >
             <span className="h-px w-8 bg-[#E86A28]" aria-hidden="true" />
             <span>{personal.availabilityStatus}</span>
@@ -131,7 +131,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 font-display text-lg font-medium tracking-[0.14em] text-[#F4F1EA]/90 sm:text-xl"
+            className="mt-5 font-display text-base font-medium tracking-[0.14em] text-[#F4F1EA]/90 sm:mt-6 sm:text-xl"
           >
             {personal.greeting}
           </motion.p>
@@ -141,7 +141,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-bold leading-[1.08] tracking-tight text-[#F4F1EA]"
+            className="mt-3 font-display text-[clamp(2rem,5.2vw,4.35rem)] font-bold leading-[1.08] tracking-tight text-[#F4F1EA]"
           >
             {personal.headline}
           </motion.h1>
@@ -168,7 +168,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-2xl text-base leading-[1.7] text-[#D8D6CF] sm:text-[17px]"
+            className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-[#D8D6CF] sm:mt-6 sm:text-[17px]"
           >
             {personal.introduction}
           </motion.p>
@@ -178,12 +178,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
             <button
               type="button"
               onClick={() => scrollTo('journey')}
-              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-[#E86A28] px-6 py-3 text-sm font-semibold text-[#08090C] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F58549]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#E86A28] px-6 py-3 text-sm font-semibold text-[#08090C] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F58549] sm:w-auto"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
               <span>Explore My Journey</span>
@@ -192,7 +192,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => scrollTo('missions')}
-              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/20 bg-[#101218]/75 px-5 py-3 text-sm font-semibold text-[#F4F1EA] backdrop-blur-sm whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#E86A28]/70 hover:bg-[#151821]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-lg border border-white/20 bg-[#101218]/75 px-5 py-3 text-sm font-semibold text-[#F4F1EA] backdrop-blur-sm whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#E86A28]/70 hover:bg-[#151821] sm:w-auto"
             >
               <ScrollText className="h-4 w-4 text-[#E86A28]" aria-hidden="true" />
               <span>View My Missions</span>
@@ -201,7 +201,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={handleDownloadResume}
-              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/15 bg-transparent px-5 py-3 text-sm font-medium text-[#D8D6CF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/35 hover:text-[#F4F1EA]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-transparent px-5 py-3 text-sm font-medium text-[#D8D6CF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/35 hover:text-[#F4F1EA] sm:w-auto"
             >
               {downloadedNotice ? (
                 <>

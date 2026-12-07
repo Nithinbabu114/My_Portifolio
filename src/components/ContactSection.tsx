@@ -163,14 +163,14 @@ export function ContactSection() {
 
               <div className="mt-6 space-y-5">
                 {/* Email */}
-                <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-                  <div className="flex items-start gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5 sm:flex-nowrap">
+                  <div className="flex min-w-0 items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#E86A28]" aria-hidden="true" />
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-[#A1A6B3]">Email</p>
                       <a
                         href={`mailto:${socials.email}`}
-                        className="mt-0.5 block text-sm font-medium text-[#F4F1EA] transition-colors hover:text-[#E86A28]"
+                        className="mt-0.5 block break-all text-sm font-medium text-[#F4F1EA] transition-colors hover:text-[#E86A28]"
                       >
                         {socials.email}
                       </a>
@@ -181,7 +181,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 px-3 text-xs font-medium text-[#D8D6CF] whitespace-nowrap shrink-0 transition-colors hover:border-[#E86A28] hover:text-[#F4F1EA]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 px-3.5 text-xs font-medium text-[#D8D6CF] whitespace-nowrap shrink-0 transition-colors hover:border-[#E86A28] hover:text-[#F4F1EA] sm:min-h-[36px]"
                   >
                     {emailCopied ? (
                       <>

@@ -49,7 +49,7 @@ export function MissionReportModal({ project, onClose }: MissionReportModalProps
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0E1016] shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0E1016] shadow-2xl"
           >
             {/* Header Artwork Banner */}
             <div className="relative h-52 w-full overflow-hidden sm:h-64">
@@ -67,7 +67,7 @@ export function MissionReportModal({ project, onClose }: MissionReportModalProps
                 type="button"
                 onClick={onClose}
                 aria-label="Close mission report"
-                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-[#08090C]/85 text-[#F4F1EA] backdrop-blur-sm transition-colors hover:border-[#E86A28] hover:text-[#E86A28]"
+                className="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-[#08090C]/85 text-[#F4F1EA] backdrop-blur-sm transition-colors hover:border-[#E86A28] hover:text-[#E86A28]"
               >
                 <X className="h-5 w-5" />
               </button>

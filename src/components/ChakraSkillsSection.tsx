@@ -92,7 +92,7 @@ export function ChakraSkillsSection() {
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => setActiveFilter('all')}
-              className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+              className={`min-h-[44px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 sm:min-h-[38px] ${
                 activeFilter === 'all'
                   ? 'bg-[#E86A28] text-[#08090C]'
                   : 'text-[#A1A6B3] hover:text-[#F4F1EA]'
@@ -109,7 +109,7 @@ export function ChakraSkillsSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(nature.id)}
-                  className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`min-h-[44px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 sm:min-h-[38px] ${
                     isSelected
                       ? 'bg-[#1D2230] text-[#F4F1EA]'
                       : 'text-[#A1A6B3] hover:text-[#F4F1EA]'
