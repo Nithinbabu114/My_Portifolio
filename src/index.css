@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #08090C;
+  --color-ink: #101218;
+  --color-scroll: #151821;
+  --color-parchment: #F4F1EA;
+  --color-stone-muted: #A1A6B3;
+  --color-ember: #E86A28;
+  --color-ember-bright: #F58549;
+  --color-leaf: #3F8F5F;
+  --color-chakra: #3B82F6;
+  --color-cinnabar: #C83E3B;
+}
+
+@layer base {
+  html {
+    background-color: #08090C;
+    color: #F4F1EA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #08090C;
+    color: #F4F1EA;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E86A28;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232733;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E86A28;
+}
+
+/* Atmospheric compositor-only keyframes */
+@keyframes leafDrift {
+  0% {
+    transform: translate3d(-4vw, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(26vw, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 14vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(6vw, -48vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes mistGlide {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes sealSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-leaf-drift {
+  animation: leafDrift var(--duration, 18s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ember-rise {
+  animation: emberRise var(--duration, 14s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mist-glide {
+  animation: mistGlide 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-seal-spin {
+  animation: sealSpinSlow 36s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-leaf-drift,
+  .animate-ember-rise,
+  .animate-mist-glide,
+  .animate-seal-spin {
+    animation: none !important;
+  }
+}
